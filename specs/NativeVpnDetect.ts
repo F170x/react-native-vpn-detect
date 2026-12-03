@@ -6,4 +6,4 @@ export interface Spec extends TurboModule {
   detectProxy(): Promise<boolean>;
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>('NativeVpnDetect');
+export default TurboModuleRegistry.getEnforcing<Spec>('RNNativeVpnDetect');

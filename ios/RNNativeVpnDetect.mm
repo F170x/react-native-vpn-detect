@@ -2,7 +2,7 @@
 
 @implementation RNNativeVpnDetect
 
-RCT_EXPORT_MODULE(NativeVpnDetect)
+RCT_EXPORT_MODULE(RNNativeVpnDetect)
 
 - (void)detectVPN:(RCTPromiseResolveBlock)resolve
            reject:(RCTPromiseRejectBlock)reject
