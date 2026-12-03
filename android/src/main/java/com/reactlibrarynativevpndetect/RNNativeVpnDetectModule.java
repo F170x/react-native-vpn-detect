@@ -1,4 +1,3 @@
-
 package com.reactlibrarynativevpndetect;
 
 import android.content.Context;
@@ -7,11 +6,9 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 
 import com.facebook.react.bridge.ReactApplicationContext;
-import com.facebook.react.bridge.ReactContextBaseJavaModule;
-import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.Promise;
 
-public class RNNativeVpnDetectModule extends ReactContextBaseJavaModule {
+public class RNNativeVpnDetectModule extends NativeVpnDetectSpec {
 
   private final ReactApplicationContext reactContext;
 
@@ -21,14 +18,9 @@ public class RNNativeVpnDetectModule extends ReactContextBaseJavaModule {
   }
 
   @Override
-  public String getName() {
-    return "RNNativeVpnDetect";
-  }
-
-  @ReactMethod
   public void detectVPN(Promise promise){
     ConnectivityManager cm = (ConnectivityManager)reactContext.getSystemService(Context.CONNECTIVITY_SERVICE);
-    Network[] networks = cm.getAllNetworks();
+    Network[] networks = cm != null ? cm.getAllNetworks() : new Network[0];
 
     boolean isRunningVPN = false;
     for (Network value : networks) {
@@ -46,7 +38,7 @@ public class RNNativeVpnDetectModule extends ReactContextBaseJavaModule {
     promise.resolve(isRunningVPN);
   }
 
-  @ReactMethod
+  @Override
   public void detectProxy(Promise promise){
     promise.resolve(System.getProperty("http.proxyPort") != null);
   }
