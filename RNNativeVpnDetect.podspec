@@ -11,12 +11,9 @@ Pod::Spec.new do |s|
   s.author         = package['author']
   s.homepage       = package['homepage']
 
-  s.platforms      = { :ios => "9.0", :tvos => "11.0" }
-  s.ios.deployment_target = '9.0'
-
-  s.preserve_paths = 'README.md', 'package.json', 'index.js'
-  s.source_files   = 'iOS/*.{h,m}'
+  s.platforms      = { :ios => "13.4" }
+  s.source_files   = 'ios/*.{h,mm}'
   s.source         = { :git => 'https://github.com/kzlsnn/react-native-vpn-detect.git' }
 
-  s.dependency 'React'
+  install_modules_dependencies(s)
 end

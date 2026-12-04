@@ -1,6 +1,3 @@
-
-import { NativeModules } from 'react-native';
-
-const { RNNativeVpnDetect } = NativeModules;
+import RNNativeVpnDetect from './specs/NativeVpnDetect';
 
 export default RNNativeVpnDetect;

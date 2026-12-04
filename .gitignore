@@ -1,2 +1,4 @@
 # Project exclude paths
-/node_modules/
+android/.gradle/
+android/build/
+node_modules/
